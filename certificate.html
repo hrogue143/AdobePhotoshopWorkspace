@@ -1,310 +1,200 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Certificate of Completion</title>
-  <style>
-    :root{
-      --blue:#0A63B7;
-      --dark:#1a1a1a;
-    }
+<meta charset="utf-8">
+<title>Certificate of Completion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-    body{
-      margin:0;
-      font-family: Arial, Helvetica, sans-serif;
-      background:#f3f5f7;
-      color:var(--dark);
-    }
+<style>
+  body{
+    margin:0;
+    background:#f2f4f7;
+    font-family: Arial, Helvetica, sans-serif;
+  }
 
-    .wrap{
-      max-width:1100px;
-      margin:24px auto;
-      padding:0 16px;
-    }
+  .wrapper{
+    max-width:1200px;
+    margin:20px auto;
+    padding:10px;
+  }
 
-    .toolbar{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:12px;
-    }
+  .controls{
+    display:flex;
+    gap:12px;
+    margin-bottom:12px;
+  }
 
-    .toolbar .left{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
+  button{
+    background:#0A63B7;
+    color:#fff;
+    border:none;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+  }
 
-    button{
-      border:0;
-      padding:10px 14px;
-      border-radius:10px;
-      background:var(--blue);
-      color:#fff;
-      font-weight:700;
-      cursor:pointer;
-    }
-    button.secondary{
-      background:#2f2f2f;
-    }
-    button:active{ transform: translateY(1px); }
+  button.secondary{
+    background:#333;
+  }
 
-    /* CERTIFICATE STAGE */
-    .stage{
-      position:relative;
-      background:#fff;
-      border-radius:16px;
-      overflow:hidden;
-      box-shadow:0 12px 30px rgba(0,0,0,.12);
-      aspect-ratio: 16 / 9;  /* keeps layout consistent */
-    }
+  /* ===== CERTIFICATE ===== */
+  .certificate{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:url("assets/certificate-bg.png") center/cover no-repeat;
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+  }
 
-    /* Background image (your template without dynamic text) */
-    .bg{
-      position:absolute;
-      inset:0;
-      background:url("assets/certificate-bg.png") center/cover no-repeat;
-    }
+  /* ===== TEXT OVERLAYS ===== */
+  .center{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    width:80%;
+  }
 
-    /* Overlay text container */
-    .overlay{
-      position:absolute;
-      inset:0;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:flex-start;
-      text-align:center;
-      padding:8% 6% 6%;
-    }
+  .name{
+    top:38%;
+    font-size:42px;
+    font-weight:900;
+    color:#153E9B;
+    border-bottom:3px solid #000;
+    padding-bottom:6px;
+  }
 
-    .cert-title{
-      margin-top:2%;
-      font-size: clamp(28px, 5vw, 64px);
-      font-weight:900;
-      letter-spacing:2px;
-      color:#1b7fc9;
-      text-transform:uppercase;
-    }
+  .completed{
+    top:43%;
+    font-size:18px;
+    letter-spacing:2px;
+    font-weight:700;
+    text-transform:uppercase;
+    color:#111;
+  }
 
-    .cert-subtitle{
-      margin-top:10px;
-      font-size: clamp(14px, 2vw, 26px);
-      font-weight:700;
-      letter-spacing:10px;
-      text-transform:uppercase;
-      color:#111;
-    }
+  .course{
+    top:49%;
+    font-size:34px;
+    font-weight:900;
+    color:#153E9B;
+    text-decoration:underline;
+    text-underline-offset:6px;
+  }
 
-    .name{
-      margin-top:5%;
-      font-size: clamp(20px, 3vw, 40px);
-      font-weight:900;
-      color:#1a3f9e;
-      border-bottom:3px solid #111;
-      padding:0 14px 6px;
-      display:inline-block;
-      min-width: 60%;
-    }
+  .length{
+    top:56%;
+    font-size:16px;
+    letter-spacing:1px;
+    font-weight:800;
+    text-transform:uppercase;
+    color:#333;
+  }
 
-    .completed{
-      margin-top:14px;
-      font-size: clamp(12px, 1.6vw, 20px);
-      letter-spacing:2px;
-      text-transform:uppercase;
-      color:#333;
-      font-weight:700;
-    }
+  .date{
+    top:64%;
+    font-size:40px;
+    font-weight:900;
+    color:#153E9B;
+  }
 
-    .course{
-      margin-top:26px;
-      font-size: clamp(18px, 3vw, 44px);
-      font-weight:900;
-      color:#1a3f9e;
-      text-decoration: underline;
-      text-underline-offset: 6px;
-    }
+  .footer{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    font-weight:700;
+    color:#111;
+  }
 
-    .length{
-      margin-top:14px;
-      font-size: clamp(12px, 1.6vw, 20px);
-      font-weight:800;
-      color:#333;
-      text-transform:uppercase;
-      letter-spacing:1px;
+  @media print{
+    body{ background:#fff; }
+    .wrapper{ margin:0; padding:0; }
+    .controls{ display:none; }
+    .certificate{
+      box-shadow:none;
+      width:100vw;
+      height:100vh;
     }
-
-    .date{
-      margin-top:7%;
-      font-size: clamp(22px, 4vw, 56px);
-      font-weight:900;
-      color:#1a3f9e;
-    }
-
-    .footer{
-      position:absolute;
-      left:0; right:0; bottom:10px;
-      display:flex;
-      justify-content:center;
-      padding:0 24px;
-      font-size: clamp(10px, 1.2vw, 14px);
-      color:#1f1f1f;
-      font-weight:700;
-      opacity:.9;
-      gap:12px;
-      flex-wrap:wrap;
-    }
-
-    .footer span{
-      white-space:nowrap;
-    }
-
-    /* PRINT: hide toolbar, remove shadows/margins for clean PDF */
-    @media print{
-      body{ background:#fff; }
-      .wrap{ margin:0; padding:0; max-width:none; }
-      .toolbar{ display:none !important; }
-      .stage{
-        box-shadow:none;
-        border-radius:0;
-        width:100vw;
-        height:100vh;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 
 <body>
-  <div class="wrap">
-    <div class="toolbar">
-      <div class="left">
-        <button onclick="printPDF()">Download PDF</button>
-        <button class="secondary" onclick="downloadPNG()">Download PNG</button>
-      </div>
-      <div style="font-weight:700; opacity:.75;">
-        If PDF doesn’t auto-save, choose “Save as PDF” in the print dialog.
-      </div>
-    </div>
 
-    <div class="stage" id="stage">
-      <div class="bg" aria-hidden="true"></div>
-
-      <div class="overlay">
-        <div class="cert-title">CERTIFICATE</div>
-        <div class="cert-subtitle">OF COMPLETION</div>
-
-        <div class="name" id="learnerName">Student Name</div>
-        <div class="completed">HAS COMPLETED THE COURSE</div>
-
-        <div class="course" id="courseTitle">Introduction to the Adobe Photoshop Workspace</div>
-        <div class="length" id="courseLength">COURSE LENGTH: 30 minutes</div>
-
-        <div class="date" id="dateString">January 1, 2025</div>
-      </div>
-
-      <div class="footer">
-        <span id="emailLine">Student Contact Email: student@example.com</span>
-        <span>© 2025</span>
-        <span>MADE IN ADOBE CAPTIVATE CLASSIC BY: Rachel N. Lagrange, K-12 Instructional Designer</span>
-      </div>
-    </div>
+<div class="wrapper">
+  <div class="controls">
+    <button onclick="window.print()">Download PDF</button>
+    <button class="secondary" onclick="downloadPNG()">Download PNG</button>
   </div>
 
-  <script>
-    // Read values passed from Captivate via query string
-    function getParam(key, fallback=""){
-      const url = new URL(window.location.href);
-      return url.searchParams.get(key) || fallback;
-    }
+  <div class="certificate" id="cert">
 
-    function setText(id, value){
-      if(value && value.trim().length){
-        document.getElementById(id).textContent = value;
-      }
-    }
+    <div class="center name" id="name">Student Name</div>
+    <div class="center completed">HAS COMPLETED THE COURSE</div>
 
-    // Populate fields
-    const name   = decodeURIComponent(getParam("name", "Student Name"));
-    const date   = decodeURIComponent(getParam("date", " "));
-    const email  = decodeURIComponent(getParam("email", " "));
-    const course = decodeURIComponent(getParam("course", "Introduction to the Adobe Photoshop Workspace"));
-    const length = decodeURIComponent(getParam("length", "30 minutes"));
+    <div class="center course" id="course">
+      Introduction to the Adobe Photoshop Workspace
+    </div>
 
-    setText("learnerName", name);
-    setText("dateString", date);
-    setText("courseTitle", course);
-    setText("courseLength", "COURSE LENGTH: " + length);
+    <div class="center length" id="length">
+      COURSE LENGTH: 30 minutes
+    </div>
 
-    const emailLine = email && email.trim().length
-      ? "Student Contact Email: " + email
-      : "Student Contact Email: (not provided)";
-    document.getElementById("emailLine").textContent = emailLine;
+    <div class="center date" id="date">January 1, 2025</div>
 
-    // PDF download = browser print to PDF
-    function printPDF(){
-      window.print();
-    }
+    <div class="footer">
+      <div id="email">Student Contact Email:</div>
+      <div>© 2025 MADE IN ADOBE CAPTIVATE CLASSIC BY: Rachel N. Lagrange, K-12 Instructional Designer</div>
+    </div>
 
-    // PNG download: renders the certificate as an image (no external libraries)
-    async function downloadPNG(){
-      const node = document.getElementById("stage");
+  </div>
+</div>
 
-      // Create an SVG snapshot of the stage area
-      const rect = node.getBoundingClientRect();
-      const width = Math.round(rect.width);
-      const height = Math.round(rect.height);
+<script>
+  function param(name, fallback=""){
+    const url = new URL(window.location.href);
+    return decodeURIComponent(url.searchParams.get(name) || fallback);
+  }
 
-      // Clone the stage into a foreignObject so we can rasterize it
-      const cloned = node.cloneNode(true);
-      cloned.style.width = width + "px";
-      cloned.style.height = height + "px";
+  const learnerName = param("name","Student Name");
+  const email = param("email","");
+  const date = param("date","");
+  const course = param("course","");
+  const length = param("length","");
 
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-          <foreignObject width="100%" height="100%">
-            <div xmlns="http://www.w3.org/1999/xhtml">
-              ${new XMLSerializer().serializeToString(cloned)}
-            </div>
-          </foreignObject>
-        </svg>
-      `;
+  document.getElementById("name").textContent = learnerName;
+  if(course) document.getElementById("course").textContent = course;
+  if(length) document.getElementById("length").textContent = "COURSE LENGTH: " + length;
+  if(date) document.getElementById("date").textContent = date;
+  document.getElementById("email").textContent =
+    email ? "Student Contact Email: " + email : "Student Contact Email:";
 
-      const svgBlob = new Blob([svg], {type:"image/svg+xml;charset=utf-8"});
-      const url = URL.createObjectURL(svgBlob);
+  function downloadPNG(){
+    const node = document.getElementById("cert");
+    const rect = node.getBoundingClientRect();
+    const canvas = document.createElement("canvas");
+    canvas.width = rect.width * 2;
+    canvas.height = rect.height * 2;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(2,2);
 
-      const img = new Image();
-      img.onload = () => {
-        // render higher res
-        const scale = 2;
-        const canvas = document.createElement("canvas");
-        canvas.width = width * scale;
-        canvas.height = height * scale;
-        const ctx = canvas.getContext("2d");
-        ctx.scale(scale, scale);
-        ctx.drawImage(img, 0, 0);
+    html2canvas(node,{scale:2}).then(canvas => {
+      const link = document.createElement("a");
+      link.download = "Photoshop_Certificate.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  }
+</script>
 
-        URL.revokeObjectURL(url);
+<!-- CDN for PNG export -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
-        canvas.toBlob((blob) => {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `Certificate_${sanitize(name)}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        }, "image/png");
-      };
-      img.onerror = () => alert("PNG export failed. Use Download PDF instead.");
-      img.src = url;
-    }
-
-    function sanitize(str){
-      return (str || "Student").replace(/[^\w\-]+/g, "_").slice(0,50);
-    }
-  </script>
 </body>
 </html>
